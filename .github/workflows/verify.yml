@@ -1,0 +1,32 @@
+name: Check the shadow theorem
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  count:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Recompute cut table, design, moments and negative controls
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          sha256sum --check SHA256SUMS | tee results/hashes.txt
+          {
+            python3 -EB -O checks/cuts.py
+            python3 -EB -O checks/arithmetic.py
+            python3 -EB -O checks/negative.py
+          } | tee results/counts.txt
+          diff -u counts.txt results/counts.txt
+          { echo '### Exact checks'; echo '~~~text'; cat results/counts.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arithmetic
+          path: results
+          if-no-files-found: error

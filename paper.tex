@@ -1,0 +1,432 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Packing and covering near a triple shadow},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-shadow-defects}{\texttt{github.com/Javilop/erdos-719-shadow-defects}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Triple shadows}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Packing and covering near a triple shadow\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+\heading{Abstract}
+For a family of four-sets, let its shadow consist of all triples it
+uses. On at most thirteen points we prove the factor-three
+packing and covering inequality when the family omits at most
+36 of the tetrahedra of its shadow. The proof uses cuts in
+graphs on twelve vertices and two averaging arguments. Equality
+in one average forces a divisibility condition modulo five. The
+second moment in the other average settles two close cases.
+
+\sect{1}{The statement}
+Write $\nu(\FF)$ for the maximum size of a packing of members
+of $\FF$ sharing no triple, and $\tau(\FF)$ for the fewest
+triples meeting each member by inclusion. If $S$ is the shadow,
+put
+\[
+  K(S)=\{B:|B|=4,\ \db B3\subseteq S\},
+  \qquad e=|K(S)\mathbin{\backslash}\FF|.
+\]
+We call the $e$ omitted members \emph{defects}. They have all
+four faces in $S$. A \emph{hole}, by contrast, is a triple
+outside $S$ on the points used by $\FF$.
+
+\heading{Theorem}
+If $\FF$ uses at most thirteen points and $e\le36$, then
+\[
+                         \tau(\FF)\le3\nu(\FF).
+\]
+The bound also applies component by component, joining members
+when they share a triple. For all tetrahedra of any triple
+system the defect condition is automatic in every component.
+Section 7 gives the application to Erdős--Sauer decomposition.
+The source, proof checks and reproduction instructions are at
+\begin{center}\repo.\end{center}
+\newpage
+\sect{2}{A cut at every point}
+The factor three is the one in Aharoni and Zerbib's
+Conjecture~1.10 for four-sets~\cite{az}. For tetrahedra see
+also the geometric and fractional results of Ghosh and
+Haxell~\cite{gh}. The criterion here allows arbitrary packing
+number within the stated support and defect bounds.
+
+\heading{Deleting a face}
+Suppose $\FF$ is a counterexample of minimum cardinality.
+Write $a$ for the number of points used, $f=|\FF|$,
+$m=\nu(\FF)$, and $d=\db a3-|S|$. Deleting all members
+containing a given triple does not increase $e$. Each deleted
+member has lost a face from the shadow. This remains true for
+any sequence of such deletions.
+
+At a point $v$ take the link $L_v$ of triples $T$ for which
+$T\cup\{v\}\in\FF$. For triples the packing and covering
+parameters refer to pairs. Write $p=\nu(L_v)$.
+If some maximum packing $P$ of $L_v$ leaves the other triples
+covered by $2p$ pairs or fewer, use the $p$ triples of $P$
+and add $v$ to each covering pair. These at most $3p$ faces
+cover all members through $v$. The residual family after
+deleting by these faces has packing number at most $m-p$,
+as each of its packings extends by the $p$ members over $P$.
+Minimality would give $\tau(\FF)\le3m$. This is the link
+argument of~\cite{dav} in the deletion form of~\cite{ten}.
+
+\heading{Consequence}
+By~\cite[Theorem 1]{ten} such a $P$ exists whenever $p\le10$.
+Hence $p\ge11$ and $\tau(L_v)\ge2p+1\ge23$.
+For any bipartition of the other points, the internal pairs
+present in the link cover $L_v$. If $a\le11$, a balanced cut
+has at most 20 internal pairs, a contradiction.
+
+When $a=12$, a $5+6$ cut has 25 internal pairs. Any three
+absent pairs would fit on the side of size six, leaving at most
+22 present. Thus at most two holes contain any point, giving
+$3d\le24$. Each hole spoils nine possible four-sets, so
+\[
+                    f\ge495-9\cdot8-36=387 .
+\]
+\newpage
+\sect{3}{Holes through a point}
+Now let $a=13$. Fix $v$ and form the graph $D$ on the other
+twelve points with edge $xy$ if $\{v,x,y\}$ is a hole. Write
+$t$ for its size and $W$ for the number of triples spanning at
+least two edges. In every cut of sizes $b,12-b$ the number of
+internal edges of $D$ is at most
+\[
+                  c_b=\db b2+\db{12-b}2-23.
+\]
+We need a refinement of the small cut counts in~\cite[Section 10]{twenty}.
+Here there is no degree restriction.
+
+\heading{Cut lemma}
+We have $t\le13$. The minimum $W$ through eleven edges and the
+minimum maximum degree at eleven edges are given below.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrrrrrr@{}}
+\toprule
+$t$ &0&1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$\min W$&0&0&0&0&0&0&0&1&4&8&15&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t=11$ the minimum maximum degree is nine. Section 8
+gives the exhaustive proof of both finite assertions.
+
+A uniformly random $6+6$ cut gives $5t/11\le c_6=7$, or
+$t\le15$. For $t\ge11$, each eleven-edge subgraph inherits the
+cuts and has a vertex of degree at least nine. Two such
+vertices in $D$ require at least seventeen edges. Hence the
+same vertex accounts for at least nine edges in every choice
+of eleven. At most two edges miss it, proving $t\le13$.
+
+For $t=12,13$ use $W\ge36$ by retaining eleven edges.
+Consequently
+\[
+           W\ge\max\{0,4t-28,7t-55\}.
+\]
+Put $A=W-4t+28$. The same table gives
+\[
+   A\le4\ \Longrightarrow\ t\ge6,\qquad
+   t\ge6\ \Longrightarrow\ \db t2\le8t-36+A .
+\]
+\newpage
+\sect{4}{Counting the tetrahedra of the shadow}
+Restore subscripts $v$ on $t,W,A$. Each hole is counted at
+three points, giving $\sum_v t_v=3d$ and $d\le56$.
+
+A four-set containing $i$ holes contributes to $W_v$ at a
+point $v$ in that set if at least two of the holes contain $v$.
+Let $w_i$ be the number of such points.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$i$&0&1&2&3&4\\
+\midrule
+$w_i$&0&0&2&4&4\\
+$1-i+w_i/2$&1&0&0&0&$-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since each hole lies in ten four-sets, summing the last row gives
+\[
+ \begin{aligned}
+ |K(S)|&\ge715-10d+\tfrac12\sum_v W_v\\
+       &\ge\max\{715-10d,\ 533-4d,\ (715+d)/2\}.
+ \end{aligned}
+\]
+In particular, writing $B_d$ for the ceiling of this maximum,
+\[
+ f\ge B_d-36,\qquad
+ \sum_v A_v\le 2\bigl(|K(S)|-715+10d\bigr)-12d+364 .
+\]
+
+\heading{A cyclic cover}
+Divide the points into classes $0,1,2$ of sizes $5,4,4$,
+in that order. Use the usual complement of the cyclic Turán
+construction. Take the monochromatic triples and the triples
+having two points of colour $i$ and one of colour $i-1$
+modulo three. These cover every four-set. In a split of type
+$2+2$ one of the two directions works, and in a split of
+type $2+1+1$ the required singleton is present.
+
+There are 112 chosen triples. Holes can be discarded. Randomly
+permuting the points therefore gives
+\[
+                 \tau(\FF)\le\left\lfloor
+                 112(286-d)/286\right\rfloor .
+\]
+On twelve points the analogous $4+4+4$ construction costs 84.
+\newpage
+\sect{5}{A design and its equality case}
+For both values of $a$, add unused points to reach fourteen.
+On $0,\ldots,13$ develop each of the following blocks under
+the seven simultaneous translations modulo seven within
+$0,\ldots,6$ and $7,\ldots,13$.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+$0,1,2,4$ & $0,1,5,7$ & $0,6,7,8$ & $4,5,7,8$\\
+$2,3,7,8$ & $7,9,10,11$ & $1,7,8,10$ & $3,5,7,9$\\
+$2,5,7,10$ & $2,4,7,9$ & $1,6,7,9$ & $3,6,7,10$\\
+$0,4,7,10$ &&&
+\end{tabular}
+\end{center}
+Directly the $91$ blocks use all $364$ triples exactly once.
+A random relabelling hits each four-set with probability
+$91/\db{14}4=1/11$. The hits in $\FF$ form a packing, so
+$f\le11m$. For twelve points this gives $m\ge36$, already
+contradicting $\tau(\FF)>3m$.
+
+\heading{Equality lemma}
+If $f=11m$ then $5\mid m$. Indeed every relabelling must hit
+exactly $m$ members of $\FF$. Condition on an arbitrary
+four-set $B$ being a block. For each $i$, the four-sets
+meeting $B$ in $i$ points have a common conditional probability
+$u_i$ of being a block. Each pair belongs to six blocks and
+each point to 26, giving the following counts.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$i$&0&1&2&3&4\\
+\midrule
+Blocks&20&40&30&0&1\\
+Four-sets&210&480&270&40&1\\
+$252u_i$&24&21&28&0&252\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row is congruent to $24-3i$ modulo five. Writing
+$f_x$ for the number of members containing $x$, conditional
+expectation gives
+\[
+             252m\equiv24f-3\sum_{x\in B}f_x\pmod5 .
+\]
+Swapping one point in $B$ for another shows all $f_x$ agree
+modulo five. One is zero, so $5\mid\sum_x f_x=4f=44m$.
+\newpage
+\sect{6}{Two exceptional values}
+For $0\le d\le56$ let $m_d$ be the least nonnegative integer $j$
+with
+\[
+                    11j-\mathbf1_{5\nmid j}\ge B_d-36 .
+\]
+By Section 5, $m\ge m_d$. Substitution in the cyclic bound gives
+$\lfloor112(286-d)/286\rfloor\le3m_d$ except for $d=37,38$.
+Here are the values near the break in the maximum.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$d$&34&35&36&37&38&39&40&41\\
+\midrule
+$B_d$ &397&393&389&385&381&377&378&378\\
+$m_d$ &33&33&33&32&32&32&32&32\\
+Cyclic bound&98&98&97&97&97&96&96&95\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the two exceptions $m=32$ is necessary. Thus $f\le351$
+and $|K(S)|\le387$.
+
+Let $Z$ count the holes among the 112 cyclic triples under a
+random labelling. Put $L=\sum_v\db{t_v}2$,
+$X=\sum_{xy}\db{c_{xy}}2$, where $c_{xy}$ counts holes
+through the unordered pair $xy$. We have $X\ge3d-78$.
+The counts of unordered pairs of holes with intersection
+$0,1,2$ are
+\[
+                  \db d2-L+X,\qquad L-2X,\qquad X.
+\]
+The probabilities that both are chosen, from counting pairs
+in the fixed cyclic cover, are respectively
+\[
+        p=\frac{2676}{17160},\quad q=\frac{2886}{19305},
+        \quad r=\frac{654}{4290}.
+\]
+Thus $\mathbb E[Z(Z-1)]=2[p\db d2+(q-p)L+(p-2q+r)X]$.
+Here $q-p<0$ and $p-2q+r>0$. For $38$ use $L\le6\cdot3d$.
+For $37$ Section 4 gives $\sum A_v\le4$, hence $t_v\ge6$ for
+all $v$ and $L\le8\cdot111-36\cdot13+4=424$.
+Subtracting $14\mathbb EZ=14\cdot112d/286$ leaves at least
+$103/6435$ and $397/143$ for $37$ and $38$, respectively.
+Consequently some $Z\ge16$, giving a cover of size at most
+$112-16=96=3m$. This proves the theorem.\hfill$\square$
+\newpage
+\sect{7}{Decomposition and local removal}
+Take a triple system $H$ with $h$ edges on $n$ points. Let
+$\FF=K(H)$ consist of its tetrahedra. Consider the components
+of $\FF$ under sharing a triple.
+
+\heading{Corollary}
+If each component uses at most thirteen points, then $H$ has a
+partition into at most $\ex_3(n,K_4^{(3)})$ parts, each a
+tetrahedron or a single edge.
+
+\heading{Proof}
+For a component $\mathcal C$ with shadow $S_{\mathcal C}$,
+any tetrahedron on $S_{\mathcal C}$ belongs to $\FF$ and shares
+a face with some member of $\mathcal C$. It therefore belongs
+to $\mathcal C$. Apply the theorem with zero defects and add
+the covers. The packings combine because distinct components
+use disjoint shadows. Deleting the cover leaves a
+tetrahedron-free system, giving
+\[
+  h-3\nu(\FF)\le h-\tau(\FF)\le\ex_3(n,K_4^{(3)}) .
+\]
+The left side counts the parts obtained using a maximum
+packing and all remaining edges singly. This is the required
+decomposition in the rank-three case of~\cite{er}.\hfill$\square$
+
+\heading{Higher ranks}
+There is also a local use of the theorem in any family of
+$k$-sets, $k\ge4$, where faces have size $k-1$. Fix a set
+$A$ of $k-4$ points. In the link at $A$ take one component
+of four-sets satisfying the theorem. Let a maximum packing
+there have size $b$. Lift these $b$ rows and a cover of at most
+$3b$ triples by adjoining $A$. For each lifted row include
+also its $k-4$ faces missing a point of $A$.
+
+The resulting $(k-1)b$ or fewer faces cover every member
+touching the lifted packing. A shared face containing $A$
+forces membership in the same link component. Any other shared
+face is among the additional faces. The remaining members
+after deletion therefore admit packings which combine with
+the lifted one. This argument applies at each removal with
+the hypotheses checked in the current link.
+\newpage
+\sect{8}{Exhaustive proof of the cut lemma}
+We describe the finite computation in \texttt{checks/cuts.py}.
+It uses only the Python standard library. For a graph $G$ on
+$s$ points let $g_i$ be the maximum number of internal edges
+over cuts with first side of size $i$, $0\le i\le s$. In
+particular $g_0$ counts edges. A necessary condition to be a
+component or union of components of a feasible graph is
+\[
+                   g_i\le\min_{0\le j\le12-s} c_{i+j}.
+\]
+Indeed the cut can be extended with any such $j$. For $s=12$
+this is the exact test.
+
+\heading{Connected graphs}
+Starting with one point, add a leaf in every possible position
+to each tree of the preceding order. At a root encode the sorted
+list of child codes between parentheses, and use the minimum
+string over all roots. Equal codes give isomorphic trees by
+recursion. Leaf deletion proves completeness. The successive
+numbers of trees up to twelve points are
+\[
+               1,1,1,2,3,6,11,23,47,106,235,551 .
+\]
+Add every subset of remaining edges through eleven edges in
+total, respecting the bound at $i=0$. Every connected graph
+has a spanning tree, so this covers every possible component.
+There are $430\,558$ trials, with repetitions.
+
+The first filter uses one five-bit field per cut up to
+complementation. Start each field at fifteen minus its bound
+capped at fifteen, and add one for each internal edge. A bit
+of value sixteen signals failure. Even before filtering each
+field is at most $15+11<32$, so carries cannot cross fields.
+Recompute the profiles of survivors directly.
+
+\heading{Combining components}
+For a disjoint union the profile is
+$u_\ell=\max_{i+j=\ell}(g_i+h_j)$. Keep for each profile the
+two minima of $W$ and maximum degree separately. The former
+statistic adds and the latter takes a maximum. Both rules are
+monotone, so no common minimizer is needed. Compute $W$ by
+summing $\db{\deg x}2$ and subtracting twice the triangle count.
+Starting with the empty graph, append each possible connected
+component, applying the cut and edge bounds at each step.
+The minima grouped by $g_0$ at order twelve give Section 3.
+\newpage
+\heading{Reproduction}
+Run these commands from the repository root.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -B checks/cuts.py}\\
+\texttt{python3 -B checks/arithmetic.py}\\
+\texttt{python3 -B checks/negative.py}
+\end{tabular}
+\end{center}
+The first command regenerates the cut table. The second uses
+the table, checks the design and all its conditional
+distributions, and counts the pairs in the cyclic cover. It
+also verifies the estimates for every integer $d$ between
+zero and 56, including the two rational moment comparisons.
+The third checks that deliberate changes to the inputs and
+intermediate results are rejected.
+
+The proof uses the deletion theorem of~\cite{ten} with its own
+dependencies. The new computations use integers and exact
+fractions. The count in Section 3 and the tests of the finite
+constructions are the computational parts of the present proof.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+in research, proof development, coding, testing and writing.
+
+\bigskip
+\begingroup\small
+\begin{thebibliography}{6}
+\setlength{\itemsep}{4pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{gh} S. K. Ghosh and P. E. Haxell.
+\href{https://doi.org/10.1016/j.dam.2010.05.027}{Packing and covering tetrahedra}.
+Discrete Applied Mathematics \textbf{161} (2013), 1209--1215.
+\bibitem{twenty} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-three/blob/1cdd2979f1fab9fd198f8cba680d5607010e5f8e/paper.pdf}{Conflicts of private replacements and twenty-three four-sets}, December 2026.
+\bibitem{ten} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf}{Ten triples after deletion and twenty-one four-sets}, 18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,8 @@
+Tree counts: 1 1 1 2 3 6 11 23 47 106 235 551
+Spanning trees with extra edges, including repetitions: 430558
+Minimum W: 0 0 0 0 0 0 0 1 4 8 15 36
+Minimum maximum degree at eleven edges: 9
+91 design blocks, 364 triples, all 91 conditional distributions checked.
+Shadow estimates checked for degrees 0 to 13.
+57 cases including 37 and 38. Exact moment margins: 103/6435 397/143
+Negative controls rejected as expected: 43
