@@ -129,3 +129,5 @@ if __name__ == '__main__':
     print('91 design blocks, 364 triples, all 91 conditional distributions checked.')
     print('Shadow estimates checked for degrees 0 to 13.')
     print('57 cases including 37 and 38. Exact moment margins:', *check(moments()))
+    from profiles38 import verify as check_profiles
+    check_profiles()

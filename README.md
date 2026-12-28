@@ -8,6 +8,10 @@ Let F be a family of four-element sets. Its shadow S consists of the triples in 
 
 For [Erdős Problem 719](https://www.erdosproblems.com/719), this yields the rank-three decomposition bound on any number of vertices if each component of tetrahedra under sharing a triple uses at most 13 vertices. For the family of all tetrahedra in a triple system there are zero defects in the shadow of each component. The component restriction is essential to the scope of this result.
 
+## Supplement on thirteen points
+
+[The covering argument and the cut profiles](REVIEW-55t8hy.md) separate the original 36-defect proof from an extension to 38. Both use the deletion theorem for triple packings of size at most ten. The bound through packing number 23 for four-sets is not needed as a separate input. Two tree enumerations check the additional [degree and edge table](checks/profiles38.py). No unrestricted conclusion about rank three is asserted.
+
 ## Verification
 
 The proof is in the article. Its reduction at a point invokes [Theorem 1 of Ten triples after deletion and twenty-one four-sets](https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf) with its own dependencies. The following commands reproduce the new finite computations using Python 3.10 or later with the standard library.
